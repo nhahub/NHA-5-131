@@ -1,0 +1,146 @@
+[
+  {
+    "level": "easy",
+    "question": "How many products are there?",
+    "sql": "SELECT COUNT(DISTINCT product_id) FROM products",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.7
+  },
+  {
+    "level": "easy",
+    "question": "How many reviews have a score of 5?",
+    "sql": "SELECT COUNT(review_id) FROM order_reviews WHERE review_score = 5",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.7
+  },
+  {
+    "level": "easy",
+    "question": "What is the average price of all items sold?",
+    "sql": "SELECT AVG(price) AS average_price FROM order_items",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.6
+  },
+  {
+    "level": "easy",
+    "question": "How many orders were placed in 2017?",
+    "sql": "SELECT COUNT(order_id) FROM orders WHERE strftime('%Y', order_purchase_timestamp) = '2017'",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 1.0
+  },
+  {
+    "level": "easy",
+    "question": "How many unique customers are from the state RJ?",
+    "sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM customers WHERE customer_state = 'RJ'",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.8
+  },
+  {
+    "level": "medium",
+    "question": "How many reviews are there for each review score?",
+    "sql": "SELECT review_score, COUNT(review_id) AS review_count FROM order_reviews GROUP BY review_score",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.8
+  },
+  {
+    "level": "medium",
+    "question": "What is the total payment value for each payment type?",
+    "sql": "SELECT payment_type, SUM(payment_value) AS total_payment_value\nFROM order_payments\nGROUP BY payment_type",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 0.8
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 sellers have sold the most items?",
+    "sql": "SELECT s.seller_id, COUNT(*) AS total_items_sold\nFROM order_items oi\nJOIN sellers s ON oi.seller_id = s.seller_id\nGROUP BY s.seller_id\nORDER BY total_items_sold DESC\nLIMIT 5",
+    "correct": false,
+    "lenient": true,
+    "reason": "wrong result",
+    "seconds": 1.9
+  },
+  {
+    "level": "medium",
+    "question": "What is the average review score for each product category?",
+    "sql": "SELECT T2.product_category, AVG(T1.review_score) AS average_review_score\nFROM order_reviews AS T1\nJOIN orders AS T2 ON T1.order_id = T2.order_id\nGROUP BY T2.product_category",
+    "correct": false,
+    "lenient": false,
+    "reason": "SQL error: Binder Error: Table \"T2\" does not have a column named \"product_category\"\n\nCandidate bindings: : \"ord",
+    "seconds": 2.0
+  },
+  {
+    "level": "medium",
+    "question": "How many delivered orders are there for each purchase year?",
+    "sql": "SELECT strftime('%Y', orders.order_purchase_timestamp) AS purchase_year, COUNT(*) AS delivered_orders\nFROM orders\nJOIN order_items ON orders.order_id = order_items.order_id\nWHERE orders.order_status = 'delivered'\nGROUP BY purchase_year",
+    "correct": false,
+    "lenient": false,
+    "reason": "wrong result",
+    "seconds": 2.0
+  },
+  {
+    "level": "medium",
+    "question": "What is the total freight value for orders from customers in the state MG?",
+    "sql": "SELECT SUM(order_items.freight_value) AS total_freight_value\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE customers.customer_state = 'MG'",
+    "correct": true,
+    "lenient": true,
+    "reason": "correct",
+    "seconds": 2.1
+  },
+  {
+    "level": "medium",
+    "question": "Which month of 2017 had the most orders?",
+    "sql": "SELECT strftime('%Y-%m', order_purchase_timestamp) AS month, COUNT(order_id) AS order_count\nFROM orders\nWHERE strftime('%Y', order_purchase_timestamp) = '2017'\nGROUP BY month\nORDER BY order_count DESC\nLIMIT 1",
+    "correct": false,
+    "lenient": true,
+    "reason": "wrong result",
+    "seconds": 2.0
+  },
+  {
+    "level": "hard",
+    "question": "What is the average total payment value per order?",
+    "sql": "SELECT AVG(order_payments.payment_value) AS average_payment_value\nFROM order_payments",
+    "correct": false,
+    "lenient": false,
+    "reason": "wrong result",
+    "seconds": 0.8
+  },
+  {
+    "level": "hard",
+    "question": "How many sellers have an average review score below 3?",
+    "sql": "SELECT COUNT(DISTINCT seller_id) FROM order_reviews WHERE review_score < 3",
+    "correct": false,
+    "lenient": false,
+    "reason": "SQL error: Binder Error: Referenced column \"seller_id\" not found in FROM clause!\nCandidate bindings: \"order_id\"",
+    "seconds": 0.9
+  },
+  {
+    "level": "hard",
+    "question": "Which 3 customer states have the highest average order value?",
+    "sql": "SELECT T2.customer_state, AVG(T1.price) AS avg_order_value\nFROM order_items AS T1\nJOIN orders AS T2 ON T1.order_id = T2.order_id\nGROUP BY T2.customer_state\nORDER BY avg_order_value DESC\nLIMIT 3",
+    "correct": false,
+    "lenient": false,
+    "reason": "SQL error: Binder Error: Table \"T2\" does not have a column named \"customer_state\"\n\nCandidate bindings: : \"custo",
+    "seconds": 2.1
+  },
+  {
+    "level": "hard",
+    "question": "How many orders contain more than 3 items?",
+    "sql": "SELECT COUNT(order_id) FROM order_items GROUP BY order_id HAVING COUNT(order_item_id) > 3",
+    "correct": false,
+    "lenient": false,
+    "reason": "wrong result",
+    "seconds": 1.0
+  }
+]

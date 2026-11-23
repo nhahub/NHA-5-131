@@ -1,0 +1,250 @@
+[
+  {
+    "level": "easy",
+    "question": "How many orders are there?",
+    "sql": "SELECT COUNT(order_id) AS total_orders FROM orders",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 3.0
+  },
+  {
+    "level": "easy",
+    "question": "How many unique customers are there?",
+    "sql": "SELECT COUNT(DISTINCT customer_unique_id) AS unique_customers\nFROM customers",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 5.3
+  },
+  {
+    "level": "easy",
+    "question": "How many sellers are there?",
+    "sql": "SELECT COUNT(DISTINCT seller_id) AS seller_count FROM sellers",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 4.9
+  },
+  {
+    "level": "easy",
+    "question": "How many orders were canceled?",
+    "sql": "SELECT COUNT(order_id) FROM orders WHERE order_status = 'canceled'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 4.4
+  },
+  {
+    "level": "easy",
+    "question": "What is the total revenue from items sold?",
+    "sql": "SELECT SUM(order_items.price) AS total_revenue FROM order_items",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 3.7
+  },
+  {
+    "level": "easy",
+    "question": "What is the average review score?",
+    "sql": "SELECT AVG(review_score) AS average_review_score FROM order_reviews",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 3.5
+  },
+  {
+    "level": "easy",
+    "question": "How many products are in the toys category?",
+    "sql": "SELECT COUNT(*) FROM products WHERE product_category = 'toys'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 3.7
+  },
+  {
+    "level": "easy",
+    "question": "What is the highest item price?",
+    "sql": "SELECT MAX(price) FROM order_items",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 2.7
+  },
+  {
+    "level": "easy",
+    "question": "How many unique customers are from the state SP?",
+    "sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM customers WHERE customer_state = 'SP'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 4.9
+  },
+  {
+    "level": "easy",
+    "question": "What are the different payment types?",
+    "sql": "SELECT DISTINCT payment_type FROM order_payments",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 2.7
+  },
+  {
+    "level": "medium",
+    "question": "What are the top 5 product categories by revenue?",
+    "sql": "SELECT p.product_category, SUM(oi.price) AS total_revenue\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nGROUP BY p.product_category\nORDER BY total_revenue DESC\nLIMIT 5",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 13.2
+  },
+  {
+    "level": "medium",
+    "question": "How many orders are there for each order status?",
+    "sql": "SELECT order_status, COUNT(order_id) AS order_count\nFROM orders\nGROUP BY order_status",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 6.0
+  },
+  {
+    "level": "medium",
+    "question": "What was the total revenue for each month of 2017?",
+    "sql": "SELECT strftime(orders.order_purchase_timestamp, '%Y-%m') AS month, SUM(order_items.price) AS total_revenue\nFROM orders\nJOIN order_items ON orders.order_id = order_items.order_id\nWHERE strftime(orders.order_purchase_timestamp, '%Y') = '2017'\nGROUP BY month\nORDER BY month",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 15.8
+  },
+  {
+    "level": "medium",
+    "question": "What is the average freight value for each customer state?",
+    "sql": "SELECT AVG(order_items.freight_value), customers.customer_state FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN customers ON orders.customer_id = customers.customer_id GROUP BY customers.customer_state",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 9.7
+  },
+  {
+    "level": "medium",
+    "question": "Which payment type is used the most?",
+    "sql": "SELECT payment_type FROM order_payments GROUP BY payment_type ORDER BY COUNT(*) DESC LIMIT 1",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 4.5
+  },
+  {
+    "level": "medium",
+    "question": "Who are the top 10 sellers by revenue?",
+    "sql": "SELECT \n    s.seller_id, \n    s.seller_state, \n    s.seller_city, \n    SUM(oi.price) AS total_revenue\nFROM \n    sellers s\nJOIN \n    order_items oi ON s.seller_id = oi.seller_id\nGROUP BY \n    s.seller_id, \n    s.seller_state, \n    s.seller_city\nORDER BY \n    total_revenue DESC\nLIMIT 10",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 21.0
+  },
+  {
+    "level": "medium",
+    "question": "How many orders have an actual delivery date later than the estimated delivery date?",
+    "sql": "SELECT COUNT(order_id) FROM orders WHERE order_delivered_customer_date > order_estimated_delivery_date",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 5.6
+  },
+  {
+    "level": "medium",
+    "question": "How many orders did each customer state place?",
+    "sql": "SELECT \n    customers.customer_state, \n    COUNT(orders.order_id) AS order_count\nFROM \n    orders\nJOIN \n    customers ON orders.customer_id = customers.customer_id\nGROUP BY \n    customers.customer_state",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 10.9
+  },
+  {
+    "level": "medium",
+    "question": "How many sellers are there in each state?",
+    "sql": "SELECT seller_state, COUNT(seller_id) AS seller_count\nFROM sellers\nGROUP BY seller_state",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 6.0
+  },
+  {
+    "level": "medium",
+    "question": "What is the average number of installments for credit card payments?",
+    "sql": "SELECT AVG(payment_installments) FROM order_payments WHERE payment_type = 'credit_card'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 4.8
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 cities have the most unique customers?",
+    "sql": "SELECT customer_city, COUNT(DISTINCT customer_unique_id) AS unique_customers\nFROM customers\nGROUP BY customer_city\nORDER BY unique_customers DESC\nLIMIT 5",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 9.0
+  },
+  {
+    "level": "medium",
+    "question": "What is the total revenue of delivered orders only?",
+    "sql": "SELECT SUM(order_items.price) AS total_revenue FROM orders JOIN order_items ON orders.order_id = order_items.order_id WHERE orders.order_status = 'delivered'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 8.0
+  },
+  {
+    "level": "hard",
+    "question": "For each month of 2018, show the number of orders and the total revenue.",
+    "sql": "SELECT \n  strftime(orders.order_purchase_timestamp, '%Y-%m') AS month,\n  COUNT(orders.order_id) AS number_of_orders,\n  SUM(order_items.price) AS total_revenue\nFROM \n  orders\nJOIN \n  order_items ON orders.order_id = order_items.order_id\nWHERE \n  strftime(orders.order_purchase_timestamp, '%Y') = '2018'\nGROUP BY \n  month\nORDER BY \n  month",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 21.5
+  },
+  {
+    "level": "hard",
+    "question": "How many unique customers placed more than one order?",
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE customer_id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(order_id) > 1)",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 8.0
+  },
+  {
+    "level": "hard",
+    "question": "What are the top 3 product categories by revenue for customers in the state SP?",
+    "sql": "SELECT p.product_category, SUM(oi.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE c.customer_state = 'SP'\nGROUP BY p.product_category\nORDER BY total_revenue DESC\nLIMIT 3",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 17.3
+  },
+  {
+    "level": "hard",
+    "question": "What is the average delivery time in days, from purchase to delivery, for delivered orders?",
+    "sql": "SELECT AVG(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)) AS average_delivery_time FROM orders WHERE order_status = 'delivered'",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 8.4
+  },
+  {
+    "level": "hard",
+    "question": "Which product categories have an average item price above 200 and at least 100 items sold?",
+    "sql": "SELECT product_category \nFROM products \nJOIN order_items ON products.product_id = order_items.product_id \nGROUP BY product_category \nHAVING AVG(price) > 200 AND COUNT(order_item_id) >= 100",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 11.3
+  },
+  {
+    "level": "hard",
+    "question": "What percentage of orders were canceled?",
+    "sql": "SELECT CAST(SUM(CASE WHEN order_status = 'canceled' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(order_id) AS canceled_percentage FROM orders",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 10.3
+  },
+  {
+    "level": "hard",
+    "question": "What is the average order value, where an order's value is the sum of its item prices?",
+    "sql": "SELECT AVG(SUM(order_items.price)) AS average_order_value\nFROM order_items",
+    "correct": false,
+    "reason": "SQL error: Binder Error: aggregate function calls cannot be nested\n\nLINE 1: SELECT AVG(SUM(order_items.price)) ",
+    "seconds": 6.2
+  },
+  {
+    "level": "hard",
+    "question": "Which month had the highest revenue overall?",
+    "sql": "SELECT strftime(orders.order_purchase_timestamp, '%Y-%m') AS month, SUM(order_items.price) AS revenue\nFROM orders\nJOIN order_items ON orders.order_id = order_items.order_id\nGROUP BY month\nORDER BY revenue DESC\nLIMIT 1",
+    "correct": true,
+    "reason": "correct",
+    "seconds": 11.1
+  },
+  {
+    "level": "hard",
+    "question": "How many orders were paid using more than one payment type?",
+    "sql": "SELECT COUNT(order_id) \nFROM order_payments \nGROUP BY order_id \nHAVING COUNT(DISTINCT payment_type) > 1",
+    "correct": false,
+    "reason": "wrong result",
+    "seconds": 8.8
+  }
+]
